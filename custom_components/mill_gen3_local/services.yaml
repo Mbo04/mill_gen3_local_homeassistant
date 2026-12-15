@@ -1,0 +1,146 @@
+.target: &target
+  entity:
+    integration: mill_gen3_local
+    domain: climate
+
+set_weekly_program:
+  target: *target
+  fields:
+    timers:
+      required: true
+      example: '[{"day": "mon", "time": "06:30", "type": "Comfort"}, {"day": "mon", "time": "22:00", "type": "Sleep"}]'
+      selector:
+        object:
+
+overwrite_weekly_program:
+  target: *target
+  fields:
+    type:
+      required: true
+      selector:
+        select:
+          options: ["Normal", "Comfort", "Sleep", "Away"]
+    duration:
+      required: true
+      selector:
+        number: {min: 1, max: 10080, unit_of_measurement: min}
+
+set_non_repeatable_timers:
+  target: *target
+  fields:
+    timers:
+      required: true
+      example: '[{"at": "2026-12-24 15:00", "type": "Normal"}, {"at": "2026-12-27 10:00", "type": "Off"}]'
+      selector:
+        object:
+
+set_vacation_mode:
+  target: *target
+  fields:
+    start:
+      required: true
+      selector:
+        datetime:
+    end:
+      required: true
+      selector:
+        datetime:
+
+clear_vacation_mode:
+  target: *target
+
+set_independent_temperature_now:
+  target: *target
+  fields:
+    temperature:
+      required: true
+      selector:
+        number: {min: 0, max: 99, step: 0.5}
+
+set_open_window_parameters:
+  target: *target
+  fields:
+    enabled:
+      selector:
+        boolean:
+    drop_temperature_threshold:
+      selector:
+        number: {min: 0.5, max: 10, step: 0.5, unit_of_measurement: "°C"}
+    drop_time_range:
+      selector:
+        number: {min: 60, max: 3600, unit_of_measurement: s}
+    increase_temperature_threshold:
+      selector:
+        number: {min: 0.5, max: 10, step: 0.5, unit_of_measurement: "°C"}
+    increase_time_range:
+      selector:
+        number: {min: 60, max: 3600, unit_of_measurement: s}
+    max_time:
+      selector:
+        number: {min: 60, max: 86400, unit_of_measurement: s}
+
+set_commercial_lock_limits:
+  target: *target
+  fields:
+    min_temperature:
+      required: true
+      selector:
+        number: {min: 5, max: 35, step: 0.5}
+    max_temperature:
+      required: true
+      selector:
+        number: {min: 5, max: 35, step: 0.5}
+    enabled:
+      selector:
+        boolean:
+
+set_max_heater_power:
+  target: *target
+  fields:
+    power:
+      required: true
+      selector:
+        number: {min: 0, max: 3000, unit_of_measurement: W}
+    calibrate:
+      selector:
+        boolean:
+
+set_pid_parameters:
+  target: *target
+  fields:
+    kp: {required: true, selector: {number: {min: 0, max: 1000, step: 0.01, mode: box}}}
+    ki: {required: true, selector: {number: {min: 0, max: 1000, step: 0.001, mode: box}}}
+    kd: {required: true, selector: {number: {min: 0, max: 1000, step: 0.01, mode: box}}}
+    kd_filter_N: {required: true, selector: {number: {min: 0, max: 1000, step: 0.01, mode: box}}}
+    windup_limit_percentage: {required: true, selector: {number: {min: 0, max: 100}}}
+
+set_hysteresis_parameters:
+  target: *target
+  fields:
+    upper: {required: true, selector: {number: {min: 0, max: 5, step: 0.1}}}
+    lower: {required: true, selector: {number: {min: 0, max: 5, step: 0.1}}}
+
+set_custom_name:
+  target: *target
+  fields:
+    name:
+      required: true
+      selector:
+        text:
+
+send_command:
+  target: *target
+  fields:
+    endpoint:
+      required: true
+      example: "control-status"
+      selector:
+        text:
+    method:
+      selector:
+        select:
+          options: ["GET", "POST"]
+    payload:
+      example: '{"value": true}'
+      selector:
+        object:

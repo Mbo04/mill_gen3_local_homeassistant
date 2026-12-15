@@ -1,0 +1,378 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Mill Gen 3 heater",
+        "description": "Local IP or hostname of the heater. Leave API key empty unless you have set one with /set-api-key.",
+        "data": {
+          "host": "Host",
+          "api_key": "API key"
+        }
+      },
+      "reauth_confirm": {
+        "title": "New API key",
+        "data": {
+          "api_key": "API key"
+        }
+      },
+      "reconfigure": {
+        "title": "Reconfigure",
+        "data": {
+          "host": "Host",
+          "api_key": "API key"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Could not connect to the heater",
+      "invalid_auth": "Wrong API key",
+      "unknown": "Unexpected response from heater"
+    },
+    "abort": {
+      "already_configured": "Heater already configured",
+      "reauth_successful": "API key updated",
+      "reconfigure_successful": "Updated"
+    }
+  },
+  "entity": {
+    "climate": {
+      "heater": {
+        "name": "Heater",
+        "state_attributes": {
+          "preset_mode": {
+            "state": {
+              "control_individually": "Control individually",
+              "weekly_program": "Weekly program",
+              "independent_device": "Independent device"
+            }
+          }
+        }
+      }
+    },
+    "sensor": {
+      "ambient_temperature": {
+        "name": "Temperature"
+      },
+      "raw_ambient_temperature": {
+        "name": "Raw temperature"
+      },
+      "current_power": {
+        "name": "Power"
+      },
+      "control_signal": {
+        "name": "Control signal"
+      },
+      "operation_mode": {
+        "name": "Operation mode"
+      },
+      "vacation_start": {
+        "name": "Vacation start"
+      },
+      "vacation_end": {
+        "name": "Vacation end"
+      },
+      "weekly_program": {
+        "name": "Weekly program timers"
+      },
+      "firmware": {
+        "name": "Firmware"
+      }
+    },
+    "binary_sensor": {
+      "heating": {
+        "name": "Heating"
+      },
+      "open_window": {
+        "name": "Open window"
+      },
+      "lock_active": {
+        "name": "Lock"
+      },
+      "connected_to_cloud": {
+        "name": "Cloud connection"
+      }
+    },
+    "switch": {
+      "child_lock": {
+        "name": "Child lock"
+      },
+      "commercial_lock": {
+        "name": "Commercial lock"
+      },
+      "open_window_detection": {
+        "name": "Open window detection"
+      },
+      "commercial_lock_limits": {
+        "name": "Commercial lock limits"
+      },
+      "cloud_communication": {
+        "name": "Cloud communication"
+      }
+    },
+    "number": {
+      "set_temperature_normal": {
+        "name": "Normal temperature"
+      },
+      "set_temperature_comfort": {
+        "name": "Comfort temperature"
+      },
+      "set_temperature_sleep": {
+        "name": "Sleep temperature"
+      },
+      "set_temperature_away": {
+        "name": "Away temperature"
+      },
+      "limited_heating_power": {
+        "name": "Limited heating power"
+      },
+      "temperature_calibration_offset": {
+        "name": "Temperature calibration"
+      },
+      "timezone_offset": {
+        "name": "Timezone offset"
+      },
+      "commercial_lock_min": {
+        "name": "Commercial lock min"
+      },
+      "commercial_lock_max": {
+        "name": "Commercial lock max"
+      }
+    },
+    "select": {
+      "operation_mode": {
+        "name": "Operation mode",
+        "state": {
+          "off": "Off",
+          "weekly_program": "Weekly program",
+          "independent_device": "Independent device",
+          "control_individually": "Control individually"
+        }
+      },
+      "predictive_heating_type": {
+        "name": "Predictive heating",
+        "state": {
+          "off": "Off",
+          "simple": "Simple",
+          "advanced": "Advanced"
+        }
+      },
+      "display_unit": {
+        "name": "Display unit",
+        "state": {
+          "celsius": "Celsius",
+          "fahrenheit": "Fahrenheit"
+        }
+      },
+      "controller_type": {
+        "name": "Controller type",
+        "state": {
+          "pid": "PID",
+          "hysteresis_or_slow_pid": "Hysteresis / slow PID"
+        }
+      }
+    },
+    "button": {
+      "increase_temperature": {
+        "name": "Increase temperature"
+      },
+      "decrease_temperature": {
+        "name": "Decrease temperature"
+      }
+    }
+  },
+  "services": {
+    "set_weekly_program": {
+      "name": "Set weekly program",
+      "description": "Replace the weekly program. timers: list of {day: mon..sun, time: HH:MM, type: Comfort|Sleep|Away|Off}. Needs operation mode 'Weekly program' and timezone offset.",
+      "fields": {
+        "timers": {
+          "name": "Timers",
+          "description": ""
+        }
+      }
+    },
+    "overwrite_weekly_program": {
+      "name": "Override weekly program",
+      "description": "Temporarily use another temperature type for N minutes.",
+      "fields": {
+        "type": {
+          "name": "Type",
+          "description": ""
+        },
+        "duration": {
+          "name": "Duration",
+          "description": ""
+        }
+      }
+    },
+    "set_non_repeatable_timers": {
+      "name": "Set one-shot timers",
+      "description": "timers: list of {at: datetime, type: Normal|Off|AlwaysHeating}. Needs operation mode 'Independent device'.",
+      "fields": {
+        "timers": {
+          "name": "Timers",
+          "description": ""
+        }
+      }
+    },
+    "set_vacation_mode": {
+      "name": "Set vacation mode",
+      "description": "Vacation period (heater uses Away).",
+      "fields": {
+        "start": {
+          "name": "Start",
+          "description": ""
+        },
+        "end": {
+          "name": "End",
+          "description": ""
+        }
+      }
+    },
+    "clear_vacation_mode": {
+      "name": "Clear vacation mode",
+      "description": "Disable vacation mode.",
+      "fields": {}
+    },
+    "set_independent_temperature_now": {
+      "name": "Set independent temperature now",
+      "description": "Independent device mode: 0 = always heat, 99 = always off.",
+      "fields": {
+        "temperature": {
+          "name": "Temperature",
+          "description": ""
+        }
+      }
+    },
+    "set_open_window_parameters": {
+      "name": "Set open window parameters",
+      "description": "Thresholds for open-window detection. Omitted fields keep current values.",
+      "fields": {
+        "enabled": {
+          "name": "Enabled",
+          "description": ""
+        },
+        "drop_temperature_threshold": {
+          "name": "Drop temperature threshold",
+          "description": ""
+        },
+        "drop_time_range": {
+          "name": "Drop time range",
+          "description": ""
+        },
+        "increase_temperature_threshold": {
+          "name": "Increase temperature threshold",
+          "description": ""
+        },
+        "increase_time_range": {
+          "name": "Increase time range",
+          "description": ""
+        },
+        "max_time": {
+          "name": "Max time",
+          "description": ""
+        }
+      }
+    },
+    "set_commercial_lock_limits": {
+      "name": "Set commercial lock limits",
+      "description": "Allowed temperature range while commercial lock is on.",
+      "fields": {
+        "min_temperature": {
+          "name": "Min temperature",
+          "description": ""
+        },
+        "max_temperature": {
+          "name": "Max temperature",
+          "description": ""
+        },
+        "enabled": {
+          "name": "Enabled",
+          "description": ""
+        }
+      }
+    },
+    "set_max_heater_power": {
+      "name": "Set max heater power",
+      "description": "Rated heater power in W (used for power reporting).",
+      "fields": {
+        "power": {
+          "name": "Power",
+          "description": ""
+        },
+        "calibrate": {
+          "name": "Calibrate",
+          "description": ""
+        }
+      }
+    },
+    "set_pid_parameters": {
+      "name": "Set PID parameters",
+      "description": "Advanced. Switches the regulator to PID (panel heaters).",
+      "fields": {
+        "kp": {
+          "name": "Kp",
+          "description": ""
+        },
+        "ki": {
+          "name": "Ki",
+          "description": ""
+        },
+        "kd": {
+          "name": "Kd",
+          "description": ""
+        },
+        "kd_filter_N": {
+          "name": "Kd filter n",
+          "description": ""
+        },
+        "windup_limit_percentage": {
+          "name": "Windup limit percentage",
+          "description": ""
+        }
+      }
+    },
+    "set_hysteresis_parameters": {
+      "name": "Set hysteresis parameters",
+      "description": "Advanced. Switches regulator to hysteresis, needs restart.",
+      "fields": {
+        "upper": {
+          "name": "Upper",
+          "description": ""
+        },
+        "lower": {
+          "name": "Lower",
+          "description": ""
+        }
+      }
+    },
+    "set_custom_name": {
+      "name": "Set device name",
+      "description": "Name stored in the heater (max 32 chars).",
+      "fields": {
+        "name": {
+          "name": "Name",
+          "description": ""
+        }
+      }
+    },
+    "send_command": {
+      "name": "Send raw command",
+      "description": "Call any local API endpoint. Returns the JSON response.",
+      "fields": {
+        "endpoint": {
+          "name": "Endpoint",
+          "description": ""
+        },
+        "method": {
+          "name": "Method",
+          "description": ""
+        },
+        "payload": {
+          "name": "Payload",
+          "description": ""
+        }
+      }
+    }
+  }
+}
